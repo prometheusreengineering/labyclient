@@ -49,6 +49,9 @@ marks the lines your change added that nothing ran.
 
 Remove the argument afterwards, or the loader keeps loading that jar.
 
+To run CI's in-game check on your machine instead, follow "Locally" in [CLAUDE.md](CLAUDE.md#building--checking): it
+downloads LabyMod into a folder of its own, so your own LabyMod install isn't touched.
+
 ### Mixins
 
 [CLAUDE.md](CLAUDE.md) has the details; the rules that matter most:
