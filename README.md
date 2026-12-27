@@ -1,13 +1,13 @@
-# minecraft-labyclient
+# labyclient
 
-A [Prometheus](https://github.com/prometheusreengineering/prometheus-minecraft) patch for LabyMod (Laby Client) that
+A [Prometheus](https://github.com/prometheusreengineering/prometheus) patch for LabyMod (Laby Client) that
 unlocks every cosmetic and emote in your game, plus every emote wheel page and the LabyMod+ badge.
 
-[![Download Count](https://img.shields.io/github/downloads/prometheusreengineering/minecraft-labyclient/total?style=for-the-badge)](https://github.com/prometheusreengineering/minecraft-labyclient/releases/)
+[![Download Count](https://img.shields.io/github/downloads/prometheusreengineering/labyclient/total?style=for-the-badge)](https://github.com/prometheusreengineering/labyclient/releases/)
 [![Discord](https://img.shields.io/discord/1197794960985043034?style=for-the-badge&label=Discord&color=rgb(88%2C%20101%2C%20242)%20)](https://discord.gg/BFDWmPfmXg)
-[![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Fminecraft-labyclient%2Fbadges%2Funit-tests.json&style=for-the-badge)](https://github.com/prometheusreengineering/minecraft-labyclient/actions/workflows/verity.yml)
-[![Verity](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Fminecraft-labyclient%2Fbadges%2Fgames.json&style=for-the-badge)](https://github.com/prometheusreengineering/minecraft-labyclient/actions/workflows/verity.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Fminecraft-labyclient%2Fbadges%2Fcoverage.json&style=for-the-badge)](https://github.com/prometheusreengineering/minecraft-labyclient/actions/workflows/verity.yml)
+[![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flabyclient%2Fbadges%2Funit-tests.json&style=for-the-badge)](https://github.com/prometheusreengineering/labyclient/actions/workflows/verity.yml)
+[![Verity](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flabyclient%2Fbadges%2Fgames.json&style=for-the-badge)](https://github.com/prometheusreengineering/labyclient/actions/workflows/verity.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flabyclient%2Fbadges%2Fcoverage.json&style=for-the-badge)](https://github.com/prometheusreengineering/labyclient/actions/workflows/verity.yml)
 
 ## Compatibility
 
@@ -22,7 +22,7 @@ LabyMod launcher's instance settings: the Prometheus loader is a mod, so an inst
 
 > [!IMPORTANT]
 > This repo's releases aren't for you to download: they're for the
-> [Prometheus loader](https://github.com/prometheusreengineering/prometheus-minecraft/releases/latest), which installs
+> [Prometheus loader](https://github.com/prometheusreengineering/prometheus/releases/latest), which installs
 > them for you.
 
 ## Features

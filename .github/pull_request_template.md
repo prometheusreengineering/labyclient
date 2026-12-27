@@ -18,5 +18,5 @@ version. -->
       `lambda$...`), and their targets exist in the current LabyMod build.
 - [ ] New mixin handlers catch `RuntimeException | LinkageError` and pass it to `Problems.report`, so a LabyMod
       change can't crash the game.
-- [ ] I followed the [AI policy](https://github.com/prometheusreengineering/minecraft-labyclient/blob/main/CONTRIBUTING.md#ai): I wrote or understand every line, and I'm the one discussing
+- [ ] I followed the [AI policy](https://github.com/prometheusreengineering/labyclient/blob/main/CONTRIBUTING.md#ai): I wrote or understand every line, and I'm the one discussing
       this PR.

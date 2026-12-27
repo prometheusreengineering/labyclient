@@ -20,13 +20,13 @@ import java.util.Map;
 
 /**
  * Every cosmetic LabyMod's index has ever listed, so the ones LabyMod takes out of it stay in the catalog
- * ({@code MixinCosmeticIndexService}). minecraft-labyclient-data's record workflow keeps the list up to date;
+ * ({@code MixinCosmeticIndexService}). labyclient-data's record workflow keeps the list up to date;
  * {@code OS.getConfigFolder()/labyclient/cosmetics.json} is the last copy downloaded.
  */
 public final class LegacyCosmetics {
     private static final Log log = Log.get("labyclient", "cosmetics");
     static final String DOWNLOAD_URL =
-            "https://raw.githubusercontent.com/prometheusreengineering/minecraft-labyclient-data/main/cosmetics.json";
+            "https://raw.githubusercontent.com/prometheusreengineering/labyclient-data/main/cosmetics.json";
 
     /** The index's entries by id, as JSON: this starts before LabyMod's classes may load. */
     private static volatile JsonObject entries = new JsonObject();

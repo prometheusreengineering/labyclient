@@ -4,7 +4,7 @@ Want help contributing? Join the [Discord](https://discord.gg/BFDWmPfmXg)!
 
 ## Code Contributions
 
-The patch has no loader entry points or mod metadata: the [Prometheus loader](https://github.com/prometheusreengineering/prometheus-minecraft) adds the jar to the game's class path, registers `prometheus.labyclient.mixins.json` and calls [`PrometheusLabyClient`](src/main/java/ing/prometheusreengineer/minecraft/labyclient/PrometheusLabyClient.java) (declared in `META-INF/services`). That runs before LabyMod's classes load, so it must never touch them. Everything else happens in the mixins, when LabyMod loads its catalogs, receives the player's items from LabyConnect, or is about to send a change back.
+The patch has no loader entry points or mod metadata: the [Prometheus loader](https://github.com/prometheusreengineering/prometheus) adds the jar to the game's class path, registers `prometheus.labyclient.mixins.json` and calls [`PrometheusLabyClient`](src/main/java/ing/prometheusreengineer/minecraft/labyclient/PrometheusLabyClient.java) (declared in `META-INF/services`). That runs before LabyMod's classes load, so it must never touch them. Everything else happens in the mixins, when LabyMod loads its catalogs, receives the player's items from LabyConnect, or is about to send a change back.
 
 Please use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) in your pull request titles.
 
@@ -27,7 +27,7 @@ ships one jar for every Minecraft version, so that covers them all.
 On every pull request, CI also starts the patch in game, with the latest LabyMod, on every Minecraft version and loader
 it ships, on Linux and Windows ([Verity](https://github.com/prometheusreengineering/verity)). The games play signed in
 to a recorded session of LabyMod's real server
-([minecraft-labyclient-data](https://github.com/prometheusreengineering/minecraft-labyclient-data)), so pull requests
+([labyclient-data](https://github.com/prometheusreengineering/labyclient-data)), so pull requests
 from forks run it too. The Tests, Games and Coverage checks on the pull request show the results, and the Coverage check
 marks the lines your change added that nothing ran.
 
@@ -35,12 +35,12 @@ marks the lines your change added that nothing ran.
 
 1. In the LabyMod launcher, give an instance a mod loader (Fabric, Forge or NeoForge) and start it once, so LabyMod
    creates its `mods` folder: `%APPDATA%\LabyMod\instances\<instance>\loader\<loader>\<version>\mods` on Windows.
-2. Put the [Prometheus loader](https://github.com/prometheusreengineering/prometheus-minecraft/releases/latest) jar in
+2. Put the [Prometheus loader](https://github.com/prometheusreengineering/prometheus/releases/latest) jar in
    that folder.
 3. In the instance's settings, add this to its JVM arguments, so the loader takes your build instead of downloading the
    released patch:
    ```
-   -Dprometheus.patch.minecraft-labyclient.path=<this repo>/target/prometheus-<version>-labyclient.jar
+   -Dprometheus.patch.labyclient.path=<this repo>/target/prometheus-<version>-labyclient.jar
    ```
    Add `-Dprometheus.debug=true` for debug lines too.
 4. Start the game. The patch logs to `logs/labyclient.log` in the Prometheus folder (`%APPDATA%\.minecraft\prometheus`

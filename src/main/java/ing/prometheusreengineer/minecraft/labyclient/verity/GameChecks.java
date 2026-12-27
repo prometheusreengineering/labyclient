@@ -41,7 +41,7 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * The patch, checked inside a running LabyMod by <a href="https://github.com/prometheusreengineering/verity">Verity</a>;
  * a no-op in any game Verity didn't launch. The game is signed in to a recorded session of LabyConnect
- * (minecraft-labyclient-data), so LabyMod gets a real account's items the way a player's game does, and the patch
+ * (labyclient-data), so LabyMod gets a real account's items the way a player's game does, and the patch
  * unlocks the rest of the catalog.
  * <p>
  * The first launch then does what a player does, through LabyMod's own code: wears cosmetics and takes them off
