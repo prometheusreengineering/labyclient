@@ -73,8 +73,6 @@ def main(names):
         "-Dprometheus.offline=true",
         "-Dprometheus.core.path=%s/loader/prometheus-core.jar" % root,
         "-Dprometheus.patch.labyclient.path=%s/%s" % (root, patch.replace(os.sep, "/")),
-        # its name in patches.json before the repository was renamed
-        "-Dprometheus.patch.minecraft-labyclient.path=%s/%s" % (root, patch.replace(os.sep, "/")),
     ]
     if os.path.isfile("jacoco/jacocoagent.jar"):
         os.makedirs("coverage", exist_ok=True)
