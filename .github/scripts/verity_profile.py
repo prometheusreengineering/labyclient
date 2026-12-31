@@ -68,6 +68,11 @@ def main(names):
     profile["files"] = [{"from": "prometheus", "to": FOLDER}] + [
         {"from": "laby/game-" + loader, "to": ".", "loaders": [loader]}
         for loader in sorted({target["loader"] for target in targets})]
+    # Forge's own files, per version, which LabyMod's Forge addon would otherwise download at start, with no retry.
+    profile["files"] += [
+        {"from": "laby/game-forge-" + target["minecraft"], "to": ".", "loaders": ["forge"],
+         "minecraft": target["minecraft"]}
+        for target in targets if os.path.isdir("laby/game-forge-" + target["minecraft"])]
     profile["jvm"]["args"] += [
         "-Dprometheus.folder=" + FOLDER,
         "-Dprometheus.offline=true",
