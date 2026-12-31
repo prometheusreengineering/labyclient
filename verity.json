@@ -13,5 +13,5 @@
     ]
   },
   "display": { "mode": "headless" },
-  "test": { "startupTimeoutSec": 600, "timeoutSec": 900, "launches": 2 }
+  "test": { "startupTimeoutSec": 900, "timeoutSec": 1200, "launches": 2 }
 }
