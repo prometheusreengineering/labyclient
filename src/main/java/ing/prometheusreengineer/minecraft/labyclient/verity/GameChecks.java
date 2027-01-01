@@ -16,6 +16,7 @@ import net.labymod.core.labymodnet.DefaultLabyModNetService;
 import net.labymod.core.labymodnet.models.ChangeResponse;
 import net.labymod.core.labymodnet.models.Cosmetic;
 import net.labymod.core.labymodnet.models.CosmeticOptionEntry;
+import net.labymod.core.labymodnet.models.CosmeticOptions;
 import net.labymod.core.labymodnet.models.Emote;
 import net.labymod.core.labymodnet.models.UserItems;
 import net.labymod.core.labymodnet.widgetoptions.WidgetOption;
@@ -82,16 +83,20 @@ public final class GameChecks {
         if (!reached("LabyMod's emote catalog loaded", () -> !LabyMod.references().emoteService().getEmotes().isEmpty())) return;
         if (!reached("LabyMod signed in to the recorded session", () -> Laby.labyAPI().labyConnect().isAuthenticated())) return;
         if (!reached("LabyConnect sent the player's items", () -> Wardrobe.lastItems() != null)) return;
-        if (!settled()) {
-            Verity.fail("LabyMod's client user and items settled", "it kept changing for " + TIMEOUT_SECONDS + " seconds");
-            return;
-        }
-        // The unlock's own render-thread work (LabyMod+, the wheel) runs before anything queued after it.
-        onRenderThread(() -> null);
         DefaultLabyModNetService service = (DefaultLabyModNetService) LabyMod.references().labyModNetService();
+        CosmeticOptions lists;
+        do {
+            if (!settled()) {
+                Verity.fail("LabyMod's client user and items settled", "it kept changing for " + TIMEOUT_SECONDS + " seconds");
+                return;
+            }
+            // The unlock's own render-thread work (LabyMod+, the wheel) runs before anything queued after it.
+            onRenderThread(() -> null);
+            lists = service.getCosmeticOptions();
+        } while (lists == null); // LabyConnect was lost since
         DefaultGameUser user = clientUser();
         List<CosmeticDetails> catalog = catalog();
-        CosmeticDetails variants = withVariants(catalog, service);
+        CosmeticDetails variants = withVariants(catalog, lists);
         if (user == null || variants == null) {
             Verity.fail("a cosmetic with variants to try", user == null ? "no client user"
                     : "LabyConnect sent the variants of none of the " + catalog.size() + " cosmetics that shows a player");
@@ -140,13 +145,13 @@ public final class GameChecks {
     }
 
     /** The first unlocked cosmetic that shows a player's skin and has a choice of variants, as Thought Cloud does. */
-    private static @Nullable CosmeticDetails withVariants(List<CosmeticDetails> catalog, DefaultLabyModNetService service) {
+    private static @Nullable CosmeticDetails withVariants(List<CosmeticDetails> catalog, CosmeticOptions lists) {
         for (CosmeticDetails details : catalog) {
             List<String> options = Arrays.asList(details.getOptions());
             if (!options.contains("texture") || !options.contains("mojang_uuid") || details.getDefaultData() == null) continue;
             Cosmetic cosmetic = find(details.getId());
             if (cosmetic == null || !Unlock.isLocal(cosmetic.getId())) continue;
-            if (Unlock.variants(Collections.singletonList(cosmetic), service.getCosmeticOptions()).shown == 1) return details;
+            if (Unlock.variants(Collections.singletonList(cosmetic), lists).shown == 1) return details;
         }
         return null;
     }
@@ -321,7 +326,8 @@ public final class GameChecks {
     /**
      * Waits until LabyMod's game user service has started, and kept the same client user and items for a while. While
      * LabyMod starts, its services reload and drop the client user for a new one, which has none of what the patch put
-     * on the old one until the next profile push. LabyMod also asks for the items again, and has none until they come.
+     * on the old one until the next profile push. LabyMod also asks for the items again, and has none until they come:
+     * when it loses LabyConnect it keeps the old ones until it has signed in again, so it must be signed in all along.
      */
     private static boolean settled() throws Exception {
         final DefaultGameUserService users = (DefaultGameUserService) LabyMod.references().gameUserService();
@@ -340,7 +346,8 @@ public final class GameChecks {
             Thread.sleep(500);
             Object nowUser = clientUser();
             Object nowItems = service.getUserItems();
-            if (nowUser != user || nowItems != items || nowItems == null || service.getCosmeticOptions() == null) {
+            if (nowUser != user || nowItems != items || nowItems == null || service.getCosmeticOptions() == null
+                    || !Laby.labyAPI().labyConnect().isAuthenticated()) {
                 user = nowUser;
                 items = nowItems;
                 since = System.currentTimeMillis();

@@ -467,11 +467,12 @@ jobs:
           name: games-${{ strategy.job-index }}-${{ runner.os }}
           path: games/
           if-no-files-found: warn
-      # Fails the job if a change to the account got past the patch.
+      # Its output tells why a game lost LabyConnect. Fails the job if a change to the account got past the patch.
       - name: Stop the replay
         if: always()
         shell: bash
         run: |
+          cat replay/replay.log || true
           py=python3; [ "$RUNNER_OS" = Windows ] && py=python
           "$py" -I "$PROMETHEUS_CI/recording.py" finish replay --unanswered replay/unanswered.txt \
             --changes replay/changes.txt
